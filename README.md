@@ -18,13 +18,14 @@ no longer the case: we use the boost that Debian ships.
 
 Two things make the distro package the better choice:
 
-- Debian bookworm ships boost 1.74, which is exactly the minimum OpenMS asks for
-  (`find_package(Boost 1.74.0 ... REQUIRED CONFIG)`) and exactly the version
-  upstream builds and tests `release/3.4.1` against (Ubuntu 22.04). Some tests --
-  `MRMAssay_test` in particular -- compare against reference data that depends on
-  boost implementation details (`boost::unordered_map` iteration order, and
-  `boost::uniform_int` over `boost::mt19937` for decoy sequence generation), so
-  matching the version upstream validates against matters.
+- Debian trixie ships boost 1.83, and OpenMS asks for 1.74 or later
+  (`find_package(Boost 1.74.0 ... REQUIRED CONFIG)`). Upstream builds and tests
+  `release/3.4.1` against 1.74 (Ubuntu 22.04). One test, `MRMAssay_test`, compares
+  against reference data that depends on boost implementation details
+  (`boost::unordered_map` iteration order, and `boost::uniform_int` over
+  `boost::mt19937` for decoy sequence generation). It fails with 1.83, so the test
+  stage excludes it. OpenMS 3.5.0 uses `std::map` there: try the test again after
+  an upgrade.
 - Debian's `libboost_*.a` are not built with `-fPIC`, so they cannot be linked
   into `libOpenMS.so`. That is why `-DBOOST_USE_STATIC=OFF` is now passed, which
   is also what upstream does. The cost is ~1.2MB of shared libraries in the

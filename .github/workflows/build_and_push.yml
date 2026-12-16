@@ -35,7 +35,7 @@ jobs:
         context: .
         push: true
         tags: |
-          ghcr.io/${{ github.repository }}:3.4.1
+          ghcr.io/${{ github.repository }}:3.4.1-trixie
           ghcr.io/${{ github.repository }}:latest
         build-args: |
           NUM_BUILD_CORES=4
